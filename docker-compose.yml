@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  # React Frontend
+  frontend:
+    build: .
+    restart: always
+    ports:
+      - "${FRONTEND_HOST_PORT}:${FRONTEND_DOCKER_PORT}"
+    environment:
+      REACT_APP_API_URL: http://localhost:${BACKEND_HOST_PORT}
+    volumes:
+      - .:/app
+      - /app/node_modules
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
